@@ -2,12 +2,15 @@ import { isHonor, isTerminal, isYaochu, type Tile } from './tiles'
 
 export interface YakuEntry {
   name: string
-  /** 추첨 가중치. 일반 역 100, 역만 2 → 역만 12종 합계 ≈ 0.9% */
+  /** 추첨 가중치. 일반 역 100, 량페코·삼색동각 37.5(각 ≈1.5%), 역만 2 → 역만 12종 합계 ≈ 0.9% */
   weight: number
 }
 
 const NORMAL = 100
 const RARE = 2
+/** 량페코·삼색동각은 각 1.5% 로. 37.5 / (24×100 + 2×37.5 + 12×2) = 1.5006% */
+const UNCOMMON = 37.5
+const OVERRIDE: Record<string, number> = { 량페코: UNCOMMON, 삼색동각: UNCOMMON }
 
 export const YAKUMAN: readonly string[] = [
   '국사무쌍', '대삼원', '스안커', '소사희', '대사희', '자일색',
@@ -21,7 +24,7 @@ const NORMAL_YAKU: readonly string[] = [
 ]
 
 export const YAKU_ENTRIES: readonly YakuEntry[] = [
-  ...NORMAL_YAKU.map((name) => ({ name, weight: NORMAL })),
+  ...NORMAL_YAKU.map((name) => ({ name, weight: OVERRIDE[name] ?? NORMAL })),
   ...YAKUMAN.map((name) => ({ name, weight: RARE })),
 ]
 

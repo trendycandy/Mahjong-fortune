@@ -22,7 +22,8 @@ describe('share text', () => {
     expect(t.startsWith('🀄 9월 9일 마작 운세')).toBe(true)
     expect(t.includes('🎴')).toBe(false)
     // 별점 줄은 트위터 글자수 제한 때문에 뺐다 (링크·태그는 유지)
-    expect(t).not.toMatch(/공격운|수비운|도라운|흐름운|★|☆/)
+    // 팁·한줄 운세에 "도라운이 낮으면" 같은 표현은 정상이므로 별점 줄 형식(항목명 + 별 글리프)만 잡는다.
+    expect(t).not.toMatch(/(공격운|수비운|도라운|흐름운) [★☆]/)
     expect(t.trim().endsWith('#마작운세 #마작')).toBe(true)
   })
 

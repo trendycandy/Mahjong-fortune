@@ -1,7 +1,8 @@
 export type Grade = '대길' | '중길' | '소길' | '말길' | '흉'
 
 export const GRADES: readonly Grade[] = ['대길', '중길', '소길', '말길', '흉']
-export const GRADE_WEIGHTS: readonly number[] = [10, 25, 35, 20, 10]
+/** 대길 7% · 중길 18% · 소길 30% · 말길 27% · 흉 18% — 나쁜 쪽(말길+흉)이 45% */
+export const GRADE_WEIGHTS: readonly number[] = [7, 18, 30, 27, 18]
 
 /** 별점 기준값 — 여기에 ±1.2 잡음을 더해 반올림 */
 export const STAR_BASE: Record<Grade, number> = { 대길: 4.3, 중길: 3.6, 소길: 3.0, 말길: 2.4, 흉: 1.7 }
